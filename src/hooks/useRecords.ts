@@ -8,7 +8,7 @@ import {
   saveRecord as saveStoredRecord,
 } from '../utils/storage'
 
-export const RATE_PER_UNIT = 8
+export const RATE_PER_UNIT = 9
 
 function calculateStatus(total: number, paidAmount: number): PaymentStatus {
   const due = total - paidAmount
