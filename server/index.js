@@ -277,6 +277,15 @@ apiRouter.post(
   }),
 )
 
+apiRouter.delete(
+  '/rooms/:id',
+  asyncHandler(async (request, response) => {
+    const collection = await getRoomsCollection()
+    await collection.deleteOne({ _id: String(request.params.id) })
+    response.status(204).send()
+  }),
+)
+
 apiRouter.get(
   '/records',
   asyncHandler(async (_request, response) => {

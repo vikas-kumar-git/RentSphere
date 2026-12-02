@@ -66,16 +66,14 @@ export async function saveRoom(room: Room): Promise<Room> {
 }
 
 export async function deleteRecord(id: string) {
-  await request<void>('/api/records/delete', {
-    method: 'POST',
-    body: JSON.stringify({ id }),
+  await request<void>(`/api/records/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
   })
 }
 
 export async function deleteRoom(id: string) {
-  await request<void>('/api/rooms/delete', {
-    method: 'POST',
-    body: JSON.stringify({ id }),
+  await request<void>(`/api/rooms/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
   })
 }
 
