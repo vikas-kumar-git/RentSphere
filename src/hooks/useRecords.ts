@@ -42,6 +42,7 @@ function normalizeRecordBalance(record: TenantRecord): TenantRecord {
 
   return {
     ...record,
+    electricityRate: record.electricityRate ?? RATE_PER_UNIT,
     due,
     status: calculateStatus(record.total, record.paid),
   }
@@ -119,6 +120,7 @@ export function useRecords() {
   async function saveRecord(values: RentFormValues, editId?: string, options?: SaveRecordOptions) {
     const meterFrom = normalizeAmount(values.meterFrom)
     const meterTo = normalizeAmount(values.meterTo)
+    const electricityRate = normalizeAmount(values.electricityRate)
 
     if (meterTo < meterFrom) {
       return {
@@ -127,10 +129,17 @@ export function useRecords() {
       }
     }
 
+    if (!values.electricityRate.trim() || !Number.isFinite(Number(values.electricityRate)) || electricityRate < 0) {
+      return {
+        ok: false as const,
+        error: 'Enter a valid electricity rate of zero or more.',
+      }
+    }
+
     const rentAmount = normalizeAmount(values.rent)
     const paidAmount = normalizeAmount(values.paid)
     const units = meterTo - meterFrom
-    const bill = units * RATE_PER_UNIT
+    const bill = Math.round(units * electricityRate * 100) / 100
     const total = bill + rentAmount
     const due = total - paidAmount
 
@@ -146,6 +155,7 @@ export function useRecords() {
       meterFrom,
       meterTo,
       units,
+      electricityRate,
       bill,
       rent: rentAmount,
       total,

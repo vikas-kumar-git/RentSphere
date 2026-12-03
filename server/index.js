@@ -105,6 +105,12 @@ function sanitizeRecordPayload(payload, recordId) {
     throw createHttpError('status must be Paid, Partial, Unpaid, or Advance.', 400)
   }
 
+  const electricityRate = payload.electricityRate === undefined ? 9 : assertNumber(payload.electricityRate, 'electricityRate')
+
+  if (electricityRate < 0) {
+    throw createHttpError('electricityRate must be zero or greater.', 400)
+  }
+
   return {
     _id: recordId,
     roomId: optionalString(payload.roomId),
@@ -116,6 +122,7 @@ function sanitizeRecordPayload(payload, recordId) {
     meterFrom: assertNumber(payload.meterFrom, 'meterFrom'),
     meterTo: assertNumber(payload.meterTo, 'meterTo'),
     units: assertNumber(payload.units, 'units'),
+    electricityRate,
     bill: assertNumber(payload.bill, 'bill'),
     rent: assertNumber(payload.rent, 'rent'),
     total: assertNumber(payload.total, 'total'),
@@ -137,6 +144,7 @@ function toTenantRecord(document) {
     meterFrom: document.meterFrom,
     meterTo: document.meterTo,
     units: document.units,
+    electricityRate: document.electricityRate ?? 9,
     bill: document.bill,
     rent: document.rent,
     total: document.total,

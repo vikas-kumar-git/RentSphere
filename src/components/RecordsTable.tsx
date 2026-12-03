@@ -1,6 +1,13 @@
 import { useMemo } from 'react'
 import type { TenantRecord } from '../types'
-import { formatCurrency, formatDate, formatMonth, getStatusClass, getStatusLabel } from '../utils/formatters'
+import {
+  formatCurrency,
+  formatDate,
+  formatElectricityRate,
+  formatMonth,
+  getStatusClass,
+  getStatusLabel,
+} from '../utils/formatters'
 
 interface RecordGroup {
   id: string
@@ -178,6 +185,7 @@ function RecordsTable({
               <th>Meter From</th>
               <th>Meter To</th>
               <th>Electricity</th>
+              <th>Electricity Rate</th>
               <th>Rent</th>
               <th>Total</th>
               <th>Paid</th>
@@ -198,6 +206,7 @@ function RecordsTable({
                   <td>{record.meterFrom}</td>
                   <td>{record.meterTo}</td>
                   <td>{formatCurrency(record.bill)}</td>
+                  <td>{formatElectricityRate(record.electricityRate ?? 9)}</td>
                   <td>{formatCurrency(record.rent)}</td>
                   <td>{formatCurrency(record.total)}</td>
                   <td>{formatCurrency(record.paid)}</td>
@@ -234,7 +243,7 @@ function RecordsTable({
           {groupedRecords.length > 0 ? (
             <tfoot>
               <tr className="group-summary-heading">
-                <td colSpan={14}>Grouped totals by matching tenant name or room</td>
+                <td colSpan={15}>Grouped totals by matching tenant name or room</td>
               </tr>
               {groupedRecords.map((group) => (
                 <tr className="group-summary-row" key={group.id}>
@@ -246,6 +255,7 @@ function RecordsTable({
                   <td>-</td>
                   <td>-</td>
                   <td>{formatCurrency(group.bill)}</td>
+                  <td>-</td>
                   <td>{formatCurrency(group.rent)}</td>
                   <td>{formatCurrency(group.total)}</td>
                   <td>{formatCurrency(group.paid)}</td>

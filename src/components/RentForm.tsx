@@ -137,6 +137,21 @@ function RentForm({
         </div>
 
         <div className="field">
+          <label htmlFor="electricityRate">Electricity Rate (₹ / unit)</label>
+          <input
+            id="electricityRate"
+            required
+            min="0"
+            step="0.01"
+            type="number"
+            disabled={disabled}
+            name="electricityRate"
+            value={values.electricityRate}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="field">
           <label htmlFor="rent">Rent</label>
           <input
             id="rent"
@@ -187,10 +202,7 @@ function RentForm({
         </div>
       </form>
 
-      <p className="note">
-        Electricity rate = Rs 8 per unit. Bill is auto-calculated from meter reading and saved to the
-        cloud database.
-      </p>
+      <p className="note">Electricity bill is calculated from meter units multiplied by the rate entered for this record.</p>
     </section>
   )
 }

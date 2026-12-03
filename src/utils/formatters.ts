@@ -3,7 +3,13 @@ import type { PaymentStatus } from '../types'
 const currencyFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
   currency: 'INR',
-  maximumFractionDigits: 0,
+  maximumFractionDigits: 2,
+})
+
+const electricityRateFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 2,
 })
 
 const dateFormatter = new Intl.DateTimeFormat('en-IN', {
@@ -14,6 +20,10 @@ const dateFormatter = new Intl.DateTimeFormat('en-IN', {
 
 export function formatCurrency(value: number) {
   return currencyFormatter.format(value)
+}
+
+export function formatElectricityRate(value: number) {
+  return `${electricityRateFormatter.format(value)} / unit`
 }
 
 export function formatDate(value?: string) {

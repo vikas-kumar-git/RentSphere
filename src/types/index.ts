@@ -11,6 +11,7 @@ export interface TenantRecord {
   meterFrom: number
   meterTo: number
   units: number
+  electricityRate: number
   bill: number
   rent: number
   total: number
@@ -33,6 +34,7 @@ export interface RentFormValues {
   toDate: string
   meterFrom: string
   meterTo: string
+  electricityRate: string
   rent: string
   paid: string
 }

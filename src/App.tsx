@@ -19,6 +19,7 @@ const emptyForm: RentFormValues = {
   toDate: '',
   meterFrom: '',
   meterTo: '',
+  electricityRate: '',
   rent: '0',
   paid: '0',
 }
@@ -100,6 +101,7 @@ function App() {
         toDate: editingRecord.toDate,
         meterFrom: String(editingRecord.meterFrom),
         meterTo: String(editingRecord.meterTo),
+        electricityRate: String(editingRecord.electricityRate ?? RATE_PER_UNIT),
         rent: String(editingRecord.rent),
         paid: String(editingRecord.paid),
       }
